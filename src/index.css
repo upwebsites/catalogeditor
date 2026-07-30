@@ -1,0 +1,830 @@
+/* ============================================
+   WordPress 2.7 / Web 2.0 / Skeuomorphic Style
+   ============================================ */
+
+:root {
+  /* Surface & Backgrounds */
+  --bg-body: #f1f1f1;
+  --bg-card: #ffffff;
+  --bg-header-top: linear-gradient(180deg, #464646 0%, #222222 100%);
+  --bg-box-header: linear-gradient(180deg, #f8f8f8 0%, #ececec 100%);
+  --bg-toolbar: linear-gradient(180deg, #f0f0f0 0%, #e1e1e1 100%);
+  --bg-table-header: linear-gradient(180deg, #f0f0f0 0%, #dfdfdf 100%);
+  --bg-row-even: #ffffff;
+  --bg-row-odd: #f9f9f9;
+  --bg-row-hover: #eaf2fa;
+
+  /* Button Gradients & Colors */
+  --btn-primary-bg: linear-gradient(180deg, #009ecc 0%, #006e93 100%);
+  --btn-primary-border: #004d66;
+  --btn-primary-hover: linear-gradient(180deg, #00aed6 0%, #007ea6 100%);
+  --btn-secondary-bg: linear-gradient(180deg, #fafafa 0%, #e1e1e1 100%);
+  --btn-secondary-border: #cccccc;
+  --btn-secondary-hover: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
+
+  /* Sidebar */
+  --sidebar-bg: #f1f1f1;
+  --sidebar-section-bg: linear-gradient(180deg, #e2e2e2 0%, #dcdcdc 100%);
+  --sidebar-item-bg: transparent;
+  --sidebar-item-hover: linear-gradient(180deg, #e0e0e0 0%, #d5d5d5 100%);
+  --sidebar-item-active-bg: linear-gradient(180deg, #21759b 0%, #1a5f7f 100%);
+  --sidebar-text: #555555;
+  --sidebar-text-light: #888;
+  --sidebar-text-active: #ffffff;
+  --sidebar-border: #ccc;
+
+  /* Borders & Highlights */
+  --border-main: #dfdfdf;
+  --border-dark: #cccccc;
+  --border-focus: #21759b;
+  --inset-highlight: inset 0px 1px 0px #ffffff;
+  --inset-shadow: inset 0px 1px 2px rgba(0, 0, 0, 0.1);
+  --drop-shadow-soft: 0px 1px 3px rgba(0, 0, 0, 0.1);
+
+  /* Typography Colors */
+  --text-dark: #333333;
+  --text-muted: #555555;
+  --text-light: #666666;
+  --text-link: #21759b;
+  --text-link-hover: #d54e21;
+
+  /* Fonts */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: "Lucida Grande", Verdana, Arial, sans-serif;
+  --font-mono: Consolas, Monaco, "Courier New", monospace;
+}
+
+/* Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input, textarea, select {
+  user-select: auto;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-dark);
+  background: var(--bg-body);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #e8e8e8;
+  border-left: 1px solid #d0d0d0;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c0c0c0 0%, #a8a8a8 100%);
+  border: 1px solid #999;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #b0b0b0 0%, #989898 100%);
+}
+
+/* ============================================
+   Admin Bar (Top Header)
+   ============================================ */
+.wp-admin-bar {
+  height: 34px;
+  background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: #333;
+  font-size: 12px;
+  z-index: 1000;
+  flex-shrink: 0;
+  border-bottom: 1px solid #ccc;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.wp-admin-bar a {
+  color: #21759b;
+  text-decoration: none;
+}
+
+.wp-admin-bar a:hover {
+  color: #d54e21;
+}
+
+/* Admin Bar - Dark Theme */
+.wp-admin-bar-dark {
+  background: linear-gradient(180deg, #2b2b2b 0%, #1e1e1e 100%);
+  border-bottom: 1px solid #111;
+}
+
+.wp-admin-bar-dark a {
+  color: #6cb4d4;
+}
+
+.wp-admin-bar-dark a:hover {
+  color: #fff;
+}
+
+/* Admin Bar - Original Theme */
+.wp-admin-bar-original {
+  background: linear-gradient(180deg, #464646 0%, #333333 100%);
+  border-bottom: 1px solid #222;
+}
+
+.wp-admin-bar-original a {
+  color: #6cb4d4;
+}
+
+.wp-admin-bar-original a:hover {
+  color: #fff;
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+.wp-sidebar {
+  width: 165px;
+  min-width: 165px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  border-right: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.wp-sidebar::-webkit-scrollbar {
+  width: 14px;
+}
+
+.wp-sidebar::-webkit-scrollbar-track {
+  background: #e8e8e8;
+  border-left: 1px solid #ccc;
+}
+
+.wp-sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c8c8c8 0%, #b0b0b0 50%, #bbb 100%);
+  border: 1px solid #999;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.wp-sidebar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #bbb 0%, #a0a0a0 50%, #aaa 100%);
+}
+
+.wp-sidebar::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #a0a0a0 0%, #909090 50%, #999 100%);
+}
+
+.wp-sidebar .wp-menu-section {
+  border-top: 1px solid #ccc;
+}
+
+.wp-sidebar .wp-menu-section:first-child {
+  border-top: none;
+}
+
+.wp-sidebar .wp-menu-section.collapsed {
+  border-bottom: none;
+}
+
+.wp-sidebar .wp-menu-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 0.5px;
+  background: var(--sidebar-section-bg);
+  border-bottom: 1px solid #bbb;
+  border-top: 1px solid #eee;
+}
+
+.wp-menu-title-toggle {
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  transition: color 0.15s ease;
+  color: #666;
+}
+
+.wp-menu-title-toggle:hover {
+  color: #333;
+}
+
+.wp-menu-title-toggle .wp-chevron {
+  font-size: 12px;
+  opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+
+.wp-menu-section.collapsed .wp-menu-title {
+  padding-bottom: 6px;
+}
+
+.wp-sidebar .wp-menu-section:first-child .wp-menu-title,
+.wp-sidebar .wp-menu-section:first-child .wp-menu-title-toggle {
+  border-top: none;
+}
+
+.wp-sidebar .wp-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px 6px 12px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 12px;
+  border: none;
+  border-left: 3px solid transparent;
+  transition: all 0.1s ease;
+  cursor: pointer;
+  background: transparent;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 0;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+
+.wp-sidebar .wp-menu-item:hover {
+  background: var(--sidebar-item-hover);
+  color: #333;
+}
+
+.wp-sidebar .wp-menu-item.active {
+  background: var(--sidebar-item-active-bg);
+  color: var(--sidebar-text-active);
+  border-left-color: #fff;
+}
+
+.wp-sidebar .wp-menu-item .wp-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.wp-sidebar .wp-menu-item:hover .wp-icon {
+  opacity: 0.9;
+}
+
+.wp-sidebar .wp-menu-item.active .wp-icon {
+  opacity: 1;
+}
+
+.wp-sidebar .wp-submenu-item {
+  padding-left: 28px;
+  font-size: 11px;
+}
+
+.wp-sidebar .wp-submenu-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.wp-sidebar .wp-menu-item-secondary {
+  opacity: 0.6;
+  font-size: 11px;
+  padding: 5px 10px 5px 12px;
+  color: #777;
+}
+
+.wp-sidebar .wp-menu-item-secondary:hover {
+  opacity: 0.9;
+  color: #333;
+}
+
+.wp-sidebar .wp-menu-item-secondary .wp-icon {
+  font-size: 12px;
+  width: 14px;
+  height: 14px;
+}
+
+/* Sidebar - Dark Theme */
+.wp-sidebar-dark {
+  background: linear-gradient(180deg, #2b2b2b 0%, #1e1e1e 100%);
+  color: #b8b8b8;
+  border-right: 1px solid #111;
+}
+
+.wp-sidebar-dark::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border-left: 1px solid #111;
+}
+
+.wp-sidebar-dark::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #555 0%, #3a3a3a 50%, #444 100%);
+  border: 1px solid #222;
+}
+
+.wp-sidebar-dark .wp-menu-section {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.wp-sidebar-dark .wp-menu-title {
+  background: linear-gradient(180deg, #3a3a3a 0%, #2d2d2d 100%);
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  color: #888;
+}
+
+.wp-sidebar-dark .wp-menu-title-toggle:hover {
+  color: #bbb;
+}
+
+.wp-sidebar-dark .wp-menu-item {
+  color: #b8b8b8;
+  border-left-color: transparent;
+}
+
+.wp-sidebar-dark .wp-menu-item:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+  color: #e0e0e0;
+}
+
+.wp-sidebar-dark .wp-menu-item.active {
+  background: linear-gradient(180deg, #3d6d8e 0%, #2a5270 100%);
+  color: #fff;
+  border-left-color: #8ab4d0;
+}
+
+.wp-sidebar-dark .wp-menu-item-secondary {
+  color: #777;
+}
+
+.wp-sidebar-dark .wp-menu-item-secondary:hover {
+  color: #bbb;
+}
+
+/* Sidebar - Original Theme */
+.wp-sidebar-original {
+  background: linear-gradient(180deg, #2b2b2b 0%, #1e1e1e 100%);
+  color: #b8b8b8;
+  border-right: 1px solid #111;
+}
+
+.wp-sidebar-original::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border-left: 1px solid #111;
+}
+
+.wp-sidebar-original::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #555 0%, #3a3a3a 50%, #444 100%);
+  border: 1px solid #222;
+}
+
+.wp-sidebar-original .wp-menu-section {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.wp-sidebar-original .wp-menu-title {
+  background: linear-gradient(180deg, #3a3a3a 0%, #2d2d2d 100%);
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  color: #888;
+}
+
+.wp-sidebar-original .wp-menu-title-toggle:hover {
+  color: #bbb;
+}
+
+.wp-sidebar-original .wp-menu-item {
+  color: #b8b8b8;
+  border-left-color: transparent;
+}
+
+.wp-sidebar-original .wp-menu-item:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+  color: #e0e0e0;
+}
+
+.wp-sidebar-original .wp-menu-item.active {
+  background: linear-gradient(180deg, #3d6d8e 0%, #2a5270 100%);
+  color: #fff;
+  border-left-color: #8ab4d0;
+}
+
+.wp-sidebar-original .wp-menu-item-secondary {
+  color: #777;
+}
+
+.wp-sidebar-original .wp-menu-item-secondary:hover {
+  color: #bbb;
+}
+
+/* ============================================
+   Metabox (Card)
+   ============================================ */
+.wp-metabox {
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  margin-bottom: 16px;
+  box-shadow: var(--drop-shadow-soft);
+}
+
+.wp-metabox-header {
+  background: var(--bg-box-header);
+  border-bottom: 1px solid var(--border-main);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: default;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.wp-metabox-header span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.wp-metabox-header span:not(.wp-badge) {
+  flex: 1;
+}
+
+.wp-metabox-body {
+  padding: 12px;
+}
+
+/* ============================================
+   Table
+   ============================================ */
+.wp-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-main);
+  background: var(--bg-card);
+  font-size: 12px;
+  box-shadow: var(--inset-shadow);
+}
+
+.wp-table thead th {
+  background: var(--bg-table-header);
+  border-bottom: 1px solid var(--border-main);
+  border-left: 1px solid #e8e8e8;
+  border-right: 1px solid #e8e8e8;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.wp-table thead th:first-child {
+  border-left: none;
+}
+
+.wp-table tbody td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  border-left: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.wp-table tbody tr td {
+  background: var(--bg-row-even);
+}
+
+.wp-table tbody tr.alternate td {
+  background: var(--bg-row-odd);
+}
+
+.wp-table tbody tr:hover td {
+  background: var(--bg-row-hover);
+}
+
+.wp-table tbody tr.selected td {
+  background: #d4e8f7;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.wp-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 30px;
+  min-width: 30px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: var(--btn-secondary-bg);
+  color: #333;
+  font-size: 12px;
+  font-family: var(--font-body);
+  line-height: 24px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  transition: all 0.15s ease;
+}
+
+.wp-button:hover {
+  background: var(--btn-secondary-hover);
+  border-color: #bbb;
+}
+
+.wp-button:active {
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
+  background: linear-gradient(180deg, #e0e0e0 0%, #f0f0f0 100%);
+}
+
+.wp-button-primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.25);
+  box-shadow: 0 1px 1px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.15);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.wp-button-primary:hover {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-border);
+  color: #ffffff;
+}
+
+.wp-button-primary:active {
+  background: linear-gradient(180deg, #1a5f7f 0%, #21759b 100%);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.wp-button-link {
+  border: none;
+  background: none;
+  color: var(--text-link);
+  padding: 0;
+  height: auto;
+  min-width: 0;
+  text-decoration: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.wp-button-link:hover {
+  color: var(--text-link-hover);
+  text-decoration: underline;
+}
+
+.wp-button-delete {
+  color: #9b2c2c;
+  border-color: #9b2c2c;
+}
+
+.wp-button-delete:hover {
+  background: linear-gradient(180deg, #c0392b 0%, #962d22 100%);
+  color: #ffffff;
+  border-color: #8b2519;
+}
+
+/* ============================================
+   Inputs & Selects
+   ============================================ */
+.wp-input {
+  border: 1px solid #bfbfbf;
+  border-top-color: #a0a0a0;
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  line-height: 1.4;
+  color: var(--text-dark);
+  background: #ffffff;
+  box-shadow: var(--inset-shadow);
+  width: 100%;
+}
+
+.wp-input:focus {
+  border-color: var(--border-focus);
+  outline: none;
+  box-shadow: var(--inset-shadow), 0 0 3px rgba(33,117,155,0.3);
+}
+
+.wp-select {
+  border: 1px solid #bfbfbf;
+  border-top-color: #a0a0a0;
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  line-height: 1.4;
+  color: var(--text-dark);
+  background: #ffffff;
+  box-shadow: var(--inset-shadow);
+  width: auto;
+  max-width: 100%;
+}
+
+.wp-select:focus {
+  border-color: var(--border-focus);
+  outline: none;
+}
+
+/* ============================================
+   Notices
+   ============================================ */
+.wp-notice {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-left: 4px solid #bbb;
+  background: #fff;
+  margin: 8px 0;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+.wp-notice-success {
+  border-left-color: #46b450;
+}
+
+.wp-notice-error {
+  border-left-color: #dc3232;
+}
+
+/* ============================================
+   Badges / Post States
+   ============================================ */
+.wp-post-state {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.wp-badge {
+  display: inline-block;
+  background: linear-gradient(180deg, #f0f0f0 0%, #ddd 100%);
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+}
+
+.wp-badge-primary {
+  background: linear-gradient(180deg, #009ecc 0%, #006e93 100%);
+  border-color: #004d66;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* ============================================
+   Checkbox
+   ============================================ */
+input[type="checkbox"].wp-checkbox {
+  margin: 0;
+  accent-color: var(--border-focus);
+}
+
+/* ============================================
+   Pagination / Tablenav
+   ============================================ */
+.wp-tablenav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.wp-tablenav .tablenav-pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+/* ============================================
+   Screen Meta / Title Row
+   ============================================ */
+.wp-screen-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border-main);
+  background: var(--bg-card);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.wp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+}
+
+/* ============================================
+   Toolbar
+   ============================================ */
+.wp-toolbar {
+  background: var(--bg-toolbar);
+  border: 1px solid var(--border-dark);
+  border-top: 1px solid #f0f0f0;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--inset-highlight);
+}
+
+.wp-toolbar .toolbar-separator {
+  width: 1px;
+  height: 20px;
+  background: #ccc;
+  margin: 0 4px;
+}
+
+/* ============================================
+   Misc
+   ============================================ */
+.text-heading {
+  font-family: var(--font-heading);
+}
+
+/* Link inside metagrid / post */
+a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--text-link-hover);
+  text-decoration: underline;
+}
+
+/* Selection highlight */
+::selection {
+  background: #b3d4fc;
+}
+
+/* Form table (WP style) */
+.form-table th {
+  text-align: right;
+  padding: 10px 10px 10px 0;
+  vertical-align: top;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  border: none;
+  width: 160px;
+}
+
+.form-table td {
+  padding: 6px 10px;
+  vertical-align: top;
+  font-size: 13px;
+  line-height: 1.4;
+  border: none;
+}
